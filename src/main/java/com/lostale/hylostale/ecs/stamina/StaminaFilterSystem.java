@@ -15,6 +15,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.lostale.hylostale.HyLostale;
 import com.lostale.hylostale.ui.LostaleHudManager;
 import com.lostale.hylostale.ui.LostaleHudService;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
@@ -27,6 +28,9 @@ public class StaminaFilterSystem extends EntityTickingSystem<EntityStore> {
     private final LostaleHudService stats;
     private final LostaleHudManager huds;
     private final Query<EntityStore> query;
+    private final java.util.Map<UUID, Integer> cooldownTicks = new java.util.HashMap<>();
+    private static final int EXHAUST_COOLDOWN = 40;
+
 
     public StaminaFilterSystem(LostaleHudService stats, LostaleHudManager huds) {
         this.stats = stats;
@@ -55,10 +59,33 @@ public class StaminaFilterSystem extends EntityTickingSystem<EntityStore> {
         int amount = (int) Math.ceil(0.01f);
 
         LostaleHudService.RpgState st2 = stats.decrease(id, amount);
+        LostaleHudService.RpgState st = stats.ensure(id);
         huds.renderStamina(id);
 
         if (stats.isTire(st2) && !states.sprinting && !states.swimJumping) {
-            // mort RPG minimal: remet full hp + update HUD (à remplacer par respawn/teleport custom)
+
+            if (st.sta() <= 0) {
+                cooldownTicks.put(id, EXHAUST_COOLDOWN);
+            }
+
+            Integer cd = cooldownTicks.get(id);
+            if (cd != null && cd > 0) {
+
+                states.sprinting = false;
+                states.running = false;
+                states.walking = true;
+
+                cooldownTicks.put(id, cd - 1);
+                stats.regen(id, ++amount);
+                huds.renderStamina(id);
+
+                return; // on ne laisse pas revenir normal
+            }
+
+            cooldownTicks.remove(id);
+            //states.sprinting = true;
+
+            HyLostale.LOG.atInfo().log("Stamina = " + st.sta());
             stats.regen(id, ++amount);
             huds.renderStamina(id);
         }
