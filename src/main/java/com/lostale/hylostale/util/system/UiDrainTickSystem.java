@@ -1,4 +1,4 @@
-package com.lostale.hylostale.ui.system;
+package com.lostale.hylostale.util.system;
 
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.system.tick.TickingSystem;

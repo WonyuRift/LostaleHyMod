@@ -1,63 +1,28 @@
 $Common = "Common.ui";
 
-//HEALTH
-
 Group {
-    LayoutMode: Bottom;
-    Anchor: (Bottom: 36 + 74 + 24 + 6, Width: 634, Height: 12);
+    LayoutMode: Top;
+    Anchor: (Top: 50, Left: 50, Width: 760, Height: 310);
 
-    Label #LostaleHpLabel {
-        Anchor: (Left: 0, Width: 4, Height: 24, Right: 4, Top: -6);
-        Style: (FontSize: 16, Alignment: Center);
-        Text: "MyText";
+    Group #HudJoueur {
+    ProgressBar #Vie {
+        Anchor: (Top: 60, Left: 100, Width: 400, Height: 20);
+        BarTexturePath: "Textures/BarreVie.png";
+        Background: "Textures/BarreVide.png";
     }
-
-    Group {
-        LayoutMode: Middle;
-
-        Group {
-            Anchor: (Left: 0, Width: 304, Height: 22);
-            Background: "Textures/BarreVide.png";
-
-            ProgressBar #LostaleHpBar {
-                Anchor: (Width: 304, Height: 22);
-                BarTexturePath: "Textures/BarreVie.png";
-            }
+    ProgressBar #Mana {
+        Anchor: (Top: 82, Left: 100, Width: 400, Height: 20);
+        BarTexturePath: "Textures/BarreVie.png";
+        Background: "Textures/BarreVide.png";
+    }
+    ProgressBar #Exp {
+        Anchor: (Top: 102, Left: 100, Width: 400, Height: 20);
+        BarTexturePath: "Textures/BarreVie.png";
+        Background: "Textures/BarreVide.png";
+    }
+    AssetImage #CadreJoueur {
+        Anchor: (Top: 0, Left: 0, Width: 160, Height: 160);
+        Background: "Textures/CadreJoueur.png";
         }
-    }
-}
-Group {
-    LayoutMode: Bottom;
-    Anchor: (Bottom: 30 + 30 + 20 + 6, Width: 634, Height: 12);
-
-    Group {
-        LayoutMode: Middle;
-
-        Group {
-            Anchor: (Right: -50, Width: 8, Height: 96);
-            Background: "Textures/BarreVideVertical.png";
-
-            ProgressBar #LostaleStaBar {
-                Anchor: (Width: 8, Height: 96);
-                Alignment: Vertical;
-                Direction: Start;   // Remplit de bas vers le haut
-                BarTexturePath: "Textures/BarreStaVertical.png";
-                //Value: 1.0;
-            }
-        }
-    }
-}
-
-//LEVEL
-
-Group {
-    LayoutMode: Bottom;
-    Anchor: (Bottom: 36 + 74 + 24 + 6, Width: 634, Height: 12);
-
-    Label #LostaleLevelLabel {
-        Style: (FontSize: 18, Alignment: Center);
-        Anchor: (Left: 0, Top: 0, Width: 520, Height: 40);
-        Text: "Niveau: 1 | XP: 0/100";
-        Padding: (Full: 6);
     }
 }

@@ -8,24 +8,24 @@ import com.hypixel.hytale.server.core.command.system.arguments.types.ArgTypes;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractAsyncCommand;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
-import com.lostale.hylostale.ui.LostaleHudManager;
-import com.lostale.hylostale.ui.LostaleHudService;
+import com.lostale.hylostale.ui.HylHudManager;
+import com.lostale.hylostale.ui.HylHudService;
 
 import javax.annotation.Nonnull;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-public final class RpgCommand extends AbstractAsyncCommand {
+public final class HylCommand extends AbstractAsyncCommand {
 
     private final RequiredArg<String> category;
     private final RequiredArg<String> action;
     private final RequiredArg<String> playerName;
     private final RequiredArg<Integer> value;
 
-    private final LostaleHudService stats;
-    private final LostaleHudManager huds;
+    private final HylHudService stats;
+    private final HylHudManager huds;
 
-    public RpgCommand(LostaleHudService stats, LostaleHudManager huds) {
+    public HylCommand(HylHudService stats, HylHudManager huds) {
         super("rpg", "RPG debug");
         this.stats = stats;
         this.huds = huds;
@@ -51,7 +51,7 @@ public final class RpgCommand extends AbstractAsyncCommand {
         }
 
         UUID id = p.getUuid();
-        LostaleHudService.RpgState st;
+        HylHudService.PlayerData st;
 
         if ("xp".equals(c) && "add".equals(a)) {
             st = stats.addXp(id, v);

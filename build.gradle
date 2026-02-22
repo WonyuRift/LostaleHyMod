@@ -35,6 +35,7 @@ dependencies {
     // JSR305 annotations (@Nonnull, @Nullable)
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
     implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'org.xerial:sqlite-jdbc:3.45.1.0'
     //implementation("com.buuz135:MultipleHUD:1.0.4")
 }
 

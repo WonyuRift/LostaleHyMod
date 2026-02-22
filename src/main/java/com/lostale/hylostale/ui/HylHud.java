@@ -8,9 +8,9 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import javax.annotation.Nonnull;
 
-public final class LostaleHud extends CustomUIHud {
+public final class HylHud extends CustomUIHud {
 
-    public LostaleHud(@NonNullDecl PlayerRef playerRef) {
+    public HylHud(@NonNullDecl PlayerRef playerRef) {
         super(playerRef);
     }
 
@@ -21,7 +21,7 @@ public final class LostaleHud extends CustomUIHud {
 
     public void updateText(@Nonnull String newText) {
         UICommandBuilder ui = new UICommandBuilder();
-        ui.set("#LostaleLevelLabel.TextSpans", Message.raw(newText));
+        //ui.set("#LostaleLevelLabel.TextSpans", Message.raw(newText));
         update(false, ui); // false = ne pas clear le reste
     }
 
@@ -30,17 +30,7 @@ public final class LostaleHud extends CustomUIHud {
         String pendingText = current + " / " + max;
 
         UICommandBuilder ui = new UICommandBuilder();
-        ui.set("#LostaleHpBar.Value", ratio);
-        //ui.set("#LostaleHpLabel.TextSpans", Message.raw(pendingText));
-        update(false, ui);
-    }
-
-    public void updateStamina(int current, int max) {
-        float ratio = (max <= 0) ? 0f : Math.max(0f, Math.min(1f, (float) current / (float) max));
-        String pendingText = current + " / " + max;
-
-        UICommandBuilder ui = new UICommandBuilder();
-        ui.set("#LostaleStaBar.Value", ratio);
+        ui.set("#Vie.Value", ratio);
         //ui.set("#LostaleHpLabel.TextSpans", Message.raw(pendingText));
         update(false, ui);
     }

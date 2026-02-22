@@ -8,27 +8,25 @@ import com.hypixel.hytale.component.SystemGroup;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.damage.DamageDataComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.lostale.hylostale.ui.LostaleHud;
-import com.lostale.hylostale.ui.LostaleHudManager;
-import com.lostale.hylostale.ui.LostaleHudService;
+import com.lostale.hylostale.ui.HylHudManager;
+import com.lostale.hylostale.ui.HylHudService;
 
 import javax.annotation.Nonnull;
 import java.util.UUID;
 
 public class DamageFilterSystem extends DamageEventSystem {
 
-    private final LostaleHudService stats;
-    private final LostaleHudManager huds;
+    private final HylHudService stats;
+    private final HylHudManager huds;
     private final Query<EntityStore> query;
 
-    public DamageFilterSystem(LostaleHudService stats, LostaleHudManager huds) {
+    public DamageFilterSystem(HylHudService stats, HylHudManager huds) {
         this.stats = stats;
         this.huds = huds;
         this.query = Query.and(Player.getComponentType(), DamageDataComponent.getComponentType(), EntityStatMap.getComponentType());
@@ -61,7 +59,7 @@ public class DamageFilterSystem extends DamageEventSystem {
         PlayerRef ref = target.getPlayerRef();
         UUID id = target.getUuid();
 
-        LostaleHudService.RpgState st = stats.damage(id, amount);
+        HylHudService.PlayerData st = stats.damage(id, amount);
 
         huds.renderHealth(id);
 

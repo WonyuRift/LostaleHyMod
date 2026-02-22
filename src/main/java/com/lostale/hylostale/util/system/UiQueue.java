@@ -1,4 +1,4 @@
-package com.lostale.hylostale.ui.system;
+package com.lostale.hylostale.util.system;
 
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
